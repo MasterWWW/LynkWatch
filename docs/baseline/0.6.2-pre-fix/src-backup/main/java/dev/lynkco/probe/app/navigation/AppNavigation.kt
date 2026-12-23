@@ -1,0 +1,141 @@
+package dev.lynkco.probe.app.navigation
+
+import android.Manifest
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import dev.lynkco.probe.app.di.LynkCoRuntime
+import dev.lynkco.probe.data.repository.LynkCoSessionState
+import dev.lynkco.probe.domain.model.ScheduleSettings
+import dev.lynkco.probe.domain.model.SettingsState
+import dev.lynkco.probe.domain.usecase.ScheduleTime
+import dev.lynkco.probe.notification.NotificationHelper
+import dev.lynkco.probe.worker.ScheduleNext
+import dev.lynkco.probe.feature.auth.LynkCoLoginScreen
+import dev.lynkco.probe.feature.control.ControlScreen
+import dev.lynkco.probe.feature.schedule.ScheduleScreen
+import dev.lynkco.probe.feature.schedule.ScheduleViewModel
+import dev.lynkco.probe.feature.settings.SettingsScreen
+import dev.lynkco.probe.feature.today.TodayScreen
+import dev.lynkco.probe.feature.today.TodayViewModel
+import dev.lynkco.probe.feature.trip.TripScreen
+import dev.lynkco.probe.feature.vehicle.PhoneVehiclePage
+import dev.lynkco.probe.feature.watch.LinkScreen
+import dev.lynkco.probe.feature.watch.VehicleScreen
+import dev.lynkco.probe.ui.theme.AppTheme
+import kotlinx.coroutines.launch
+
+/** 五页导航 + 互联 / 登录 / 手机车辆 / 手表配套授权入口。 */
+@Composable
+fun AppRoot(runtime: LynkCoRuntime, onLegacyBle: () -> Unit) {
+    AppTheme {
+        var route by remember { mutableStateOf("main") }
+        var tab by remember { mutableIntStateOf(0) }
+        var sessionState by remember { mutableStateOf(runtime.session.state) }
+        val scope = rememberCoroutineScope()
+        val context = LocalContext.current
+        val notifyLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+        LaunchedEffect(route) {
+            sessionState = runtime.session.restore()
+            sessionState = runtime.session.state
+            runtime.reconcileSchedule(context)
+        }
+        when (route) {
+            "login" -> {
+                BackHandler { sessionState = runtime.session.state; route = "main" }
+                LynkCoLoginScreen(onBack = { sessionState = runtime.session.state; route = "main" })
+            }
+            "watch" -> { BackHandler { route = "main" }; LinkScreen(legacy = onLegacyBle, onLogin = { route = "login" }, onVehicles = { route = "watchVehicles" }) }
+            "watchVehicles" -> { BackHandler { route = "watch" }; VehicleScreen(onBack = { route = "watch" }) }
+            "phoneVehicles" -> { BackHandler { route = "main" }; PhoneVehiclePage(runtime, onBack = { route = "main" }) }
+            else -> Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(12.dp)) {
+                Row(Modifier.horizontalScroll(rememberScrollState())) {
+                    val tabs = listOf("今日", "车控", "行车", "计划", "设置")
+                    tabs.forEachIndexed { i, t -> TextButton(onClick = { tab = i }) { Text(if (tab == i) "[" + t + "]" else t) } }
+                }
+                when (tab) {
+                    0 -> TodayHome(runtime, sessionState, onLogin = { route = "login" })
+                    1 -> ControlScreen(runtime.phoneStatusCache.get(runtime.session.accountId() ?: "", runtime.phoneVehicles.selectedKey() ?: ""), false)
+                    2 -> TripScreen(emptyList(), {}, {})
+                    3 -> {
+                        val scheduleVm = remember {
+                            ScheduleViewModel(
+                                repo = runtime.scheduleRepository,
+                                accountId = { runtime.session.accountId() },
+                                vehicleKey = { runtime.phoneVehicles.selectedKey() },
+                                preview = { schedulePreview(runtime, it) },
+                                onChanged = { runtime.reconcileSchedule(context) },
+                            )
+                        }
+                        ScheduleScreen(
+                            vm = scheduleVm,
+                            canNotify = NotificationHelper.canNotify(context),
+                            onRequestNotify = { notifyLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) },
+                        )
+                    }
+                    else -> SettingsScreen(
+                        state = SettingsState(),
+                        configReady = runtime.secrets?.complete == true,
+                        onOpenWatch = { route = "watch" },
+                        onOpenPhoneVehicles = { route = "phoneVehicles" },
+                        onLogin = { route = "login" },
+                        onLogout = { scope.launch { runtime.session.signOut(); sessionState = runtime.session.state } },
+                        loggedIn = sessionState is LynkCoSessionState.LoggedIn,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** 下次执行预览：无启用计划/未登录/未选车时明确说明。 */
+private fun schedulePreview(runtime: LynkCoRuntime, s: ScheduleSettings): String {
+    val next = ScheduleNext.nextOccurrence(s, runtime.session.accountId(), runtime.phoneVehicles.selectedKey(), System.currentTimeMillis())
+    return if (next == null) "无启用计划（或未登录/未选车）"
+    else "下一次 · " + next.label + " @ " + next.businessDate + " " + ScheduleTime.fmtMinutes(next.targetMinute)
+}
+
+/** 今日页（可操作入口）：未登录时给出「去登录」，已登录显示账号与当前车。 */
+@Composable
+private fun TodayHome(runtime: LynkCoRuntime, sessionState: LynkCoSessionState, onLogin: () -> Unit) {
+    Column(Modifier.padding(16.dp)) {
+        Text("今日")
+        when (sessionState) {
+            is LynkCoSessionState.LoggedIn -> {
+                Text("已登录 · 账号 " + sessionState.accountId)
+                Text("当前车辆：" + (runtime.phoneVehicles.selected()?.displayName ?: "未选车（去「设置」→「手机车辆」读取）"))
+                Text("签到 / 分享 / 积分功能需要先完成登录与车辆选择。")
+            }
+            is LynkCoSessionState.Unavailable -> {
+                Text("安全存储不可用 · " + sessionState.reason)
+                Button(onClick = onLogin) { Text("重新登录") }
+            }
+            else -> {
+                Text("未登录，请先登录领克账号")
+                Button(onClick = onLogin) { Text("去登录领克账号") }
+            }
+        }
+    }
+}

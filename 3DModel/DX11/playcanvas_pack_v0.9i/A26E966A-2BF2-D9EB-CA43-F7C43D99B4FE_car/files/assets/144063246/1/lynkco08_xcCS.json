@@ -1,0 +1,186 @@
+[
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "TS_INT",
+        "Configs": {
+            "gr01": "Teshu_INT",
+            "gr02": "Teshu_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "AZ_INT",
+        "Configs": {
+            "gr01": "Az_INT",
+            "gr02": "Az_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "PI_INT",
+        "Configs": {
+            "gr01": "Pi_INT",
+            "gr02": "Pi_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "BZ_INT",
+        "Configs": {
+            "gr01": "Bz_INT",
+            "gr02": "Bz_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "SEAT_01",
+        "Configs": {
+            "gr01": "Leather01_SEAT",
+            "gr02": "Leather01_PE_SEAT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "SEAT_02",
+        "Configs": {
+            "gr01": "Leather02_SEAT",
+            "gr02": "Leather02_PE_SEAT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FRDoor",
+        "MeshName": "Az_FRDoor",
+        "Configs": {
+            "gr01": "Az_INT",
+            "gr02": "Az_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FRDoor",
+        "MeshName": "Teshu_FRDoor",
+        "Configs": {
+            "gr01": "Teshu_INT",
+            "gr02": "Teshu_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FRDoor",
+        "MeshName": "Pi_FRDoor",
+        "Configs": {
+            "gr01": "Pi_INT",
+            "gr02": "Pi_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FLDoor",
+        "MeshName": "Az_FLDoor",
+        "Configs": {
+            "gr01": "Az_INT",
+            "gr02": "Az_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FLDoor",
+        "MeshName": "Teshu_FLDoor",
+        "Configs": {
+            "gr01": "Teshu_INT",
+            "gr02": "Teshu_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FLDoor",
+        "MeshName": "Pi_FLDoor",
+        "Configs": {
+            "gr01": "Pi_INT",
+            "gr02": "Pi_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BRDoor",
+        "MeshName": "BZ_BRDoor",
+        "Configs": {
+            "gr01": "Bz_INT",
+            "gr02": "Bz_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BRDoor",
+        "MeshName": "Teshu_BRDoor",
+        "Configs": {
+            "gr01": "Teshu_INT",
+            "gr02": "Teshu_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BRDoor",
+        "MeshName": "Pi_BRDoor",
+        "Configs": {
+            "gr01": "Pi_INT",
+            "gr02": "Pi_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BLDoor",
+        "MeshName": "BZ_BLDoor",
+        "Configs": {
+            "gr01": "Bz_INT",
+            "gr02": "Bz_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BLDoor",
+        "MeshName": "Teshu_BLDoor",
+        "Configs": {
+            "gr01": "Teshu_INT",
+            "gr02": "Teshu_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BLDoor",
+        "MeshName": "Pi_BLDoor",
+        "Configs": {
+            "gr01": "Pi_INT",
+            "gr02": "Pi_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FTires",
+        "MeshName": "FTires_1",
+        "Configs": {
+            "gr01": "Chrome03_EXT",
+            "gr02": "Piano01_GD_EXT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BTires",
+        "MeshName": "BTires_3",
+        "Configs": {
+            "gr01": "Chrome03_EXT",
+            "gr02": "Piano01_GD_EXT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_EXT",
+        "MeshName": "EXT_13",
+        "Configs": {
+            "gr01": "Piano01_BK_EXT",
+            "gr02": "Piano01_GD_EXT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_Trunk",
+        "MeshName": "Bz_Trunk",
+        "Configs": {
+            "gr01": "Bz_INT",
+            "gr02": "Bz_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_Trunk",
+        "MeshName": "Az_Trunk",
+        "Configs": {
+            "gr01": "Az_INT",
+            "gr02": "Az_PE_INT"
+        }
+    }
+]

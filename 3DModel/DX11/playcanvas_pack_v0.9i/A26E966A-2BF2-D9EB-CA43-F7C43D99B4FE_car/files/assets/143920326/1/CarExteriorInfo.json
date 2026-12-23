@@ -1,0 +1,94 @@
+[
+    {
+        "car_exterior_id": "1",
+        "car_power_id": "1",
+        "sequance": "1",
+        "car_exterior_name": "暮光紫",
+        "car_main_color": "-2",
+        "car_top_color": "-2",
+        "car_other_color": "0",
+        "car_other01_color": "0",
+        "car_model": "gr02",
+        "car_material": "gr02",
+        "is_open": "True"
+    },
+    {
+        "car_exterior_id": "2",
+        "car_power_id": "1",
+        "sequance": "2",
+        "car_exterior_name": "液态灰",
+        "car_main_color": "-3",
+        "car_top_color": "1",
+        "car_other_color": "1",
+        "car_other01_color": "1",
+        "car_model": "gr01",
+        "car_material": "gr01",
+        "is_open": "True"
+    },
+    {
+        "car_exterior_id": "3",
+        "car_power_id": "1",
+        "sequance": "2",
+        "car_exterior_name": "白",
+        "car_main_color": "-4", 
+        "car_top_color": "-2",
+        "car_other_color": "2",
+        "car_other01_color": "2",
+        "car_model": "gr01",
+        "car_material": "gr01",
+        "is_open": "True"
+    },
+    {
+        "car_exterior_id": "4",
+        "car_power_id": "1",
+        "sequance": "2",
+        "car_exterior_name": "黑",
+        "car_main_color": "-5",
+        "car_top_color": "2",
+        "car_other_color": "2",
+        "car_other01_color": "2",
+        "car_model": "gr01",
+        "car_material": "gr01",
+        "is_open": "True"
+    },
+    {
+        "car_exterior_id": "5",
+        "car_power_id": "1",
+        "sequance": "2",
+        "car_exterior_name": "绿",
+        "car_main_color": "-6",
+        "car_top_color": "2",
+        "car_other_color": "2",
+        "car_other01_color": "2",
+        "car_model": "gr01",
+        "car_material": "gr01",
+        "is_open": "True"
+    },
+    {
+        "car_exterior_id": "6",
+        "car_power_id": "1",
+        "sequance": "2",
+        "car_exterior_name": "银",
+        "car_main_color": "-7",
+        "car_top_color": "2",
+        "car_other_color": "2",
+        "car_other01_color": "2",
+        "car_model": "gr01",
+        "car_material": "gr01",
+        "is_open": "True"
+    },
+    {
+        "car_exterior_id": "7",
+        "car_power_id": "1",
+        "sequance": "2",
+        "car_exterior_name": "蓝",
+        "car_main_color": "-8",
+        "car_top_color": "2",
+        "car_other_color": "2",
+        "car_other01_color": "2",
+        "car_model": "gr01",
+        "car_material": "gr01",
+        "is_open": "True"
+    }
+    
+]

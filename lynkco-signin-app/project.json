@@ -1,0 +1,55 @@
+{
+  "name": "领克助手",
+  "versionName": "2.3.2",
+  "versionCode": 14,
+  "packageName": "com.lynkco.autosignin",
+  "main": "main.js",
+  "launchConfig": {
+    "displaySplash": true,
+    "hideLauncher": false,
+    "hideLogs": true,
+    "stableMode": false,
+    "volumeUpControl": false,
+    "grantPip": false,
+    "serviceDesc": "用于在领克APP内执行手动发起的签到、分享、读取爱车页与车控操作所需的无障碍服务。",
+    "permissionConfig": {
+      "requestScreenCapture": false,
+      "requestManageAllFiles": false
+    },
+    "logShortcutVisible": false,
+    "runOnBoot": false,
+    "settingsShortcutVisible": false,
+    "requiresSharedStorage": false,
+    "slug": "LynkCo Assistant"
+  },
+  "abis": [
+    "arm64-v8a"
+  ],
+  "assets": [],
+  "build": {
+    "number": 15,
+    "time": 1797646961240,
+    "id": "E3E1FCAB-12"
+  },
+  "excludeDirs": [
+    "build"
+  ],
+  "useFeatures": [],
+  "libs": [],
+  "permissions": [
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+    "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+    "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+    "android.permission.INTERNET",
+    "android.permission.MANAGE_EXTERNAL_STORAGE",
+    "android.permission.POST_NOTIFICATIONS",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.WAKE_LOCK",
+    "android.permission.WRITE_EXTERNAL_STORAGE"
+  ],
+  "signatureScheme": "V1 + V2"
+}

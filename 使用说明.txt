@@ -1,0 +1,32 @@
+领克助手（AutoJs6 原始文件，不含任何个人账号信息）
+====================================================
+
+本压缩包内容：
+  lynkco-signin-app/   脚本源码（用 AutoJs6 运行或导入）
+  3DModel/             3D 车模资源（领克 08 / DX11）
+
+一、准备工作
+1. 把 3DModel 文件夹复制到手机，最终路径为：
+   /sdcard/LynkCoAutoSignin/3DModel/DX11/playcanvas_pack_v0.9i/
+   （若手机上没有 LynkCoAutoSignin 目录，先新建）
+2. 安装 AutoJs6（包名 org.autojs.autojs6），把 lynkco-signin-app 整个文件夹
+   复制到 /sdcard/脚本/lynkco-signin-app/（或在 AutoJs6 里导入本压缩包），
+   然后用 AutoJs6 运行 main.js。
+
+二、首次使用
+1. 打开应用 → 右下角「设置」→ 顶部「账号登录」。
+2. 输入领克 APP 注册手机号 →「获取验证码」→ 拖动滑块完成验证 → 输入短信验证码 →「登录」。
+3. 登录成功后会自动从账号获取绑定车辆并保存 VIN，无需手动填写；
+   「车辆」一栏会显示 尾号 xxxx · 已随账号自动获取。
+   若账号下有多辆车，默认取领克 APP 里的默认车辆；也可点「重新获取」。
+4. 之后签到 / 分享 / 积分走接口，车控页可读取车况与操作车控（都需要本人点击确认）。
+
+三、说明与注意
+- 应用级密钥已内置在 defaults.js（App 级公共参数，不是个人账号信息）；
+  每个人的 token / refreshToken / VIN 都只保存在自己手机的 /sdcard/LynkCoAutoSignin/ 下。
+- 同一账号单会话：在脚本里登录会把手机领克 APP 顶下线；
+  之后脚本会自动续期，连续 30 天使用不会掉登录。
+- 「退出登录」会清除本机保存的凭证和 VIN。
+- 3D 车模为领克 08（DX11）资源；其他车型可能无法显示或需要替换对应资源。
+- 本包不包含：api_creds.json、usp_keys.json、settings.json、签到日志、积分记录、
+  任何 token / refreshToken / 手机号 / VIN 等个人信息。

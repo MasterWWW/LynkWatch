@@ -1,0 +1,229 @@
+<template>
+  <div class="page">
+    <text class="brand">BlueXlink  /  0.4.2</text>
+    <text class="heading">{{ heading }}</text>
+    <text class="row">{{ first }}</text>
+    <text class="row">{{ second }}</text>
+    <text class="row">{{ third }}</text>
+    <text class="row">{{ fourth }}</text>
+    <div class="buttons">
+      <div class="next" onclick="next"><text class="light">{{ pageLabel }}</text></div>
+      <div class="start" onclick="start"><text class="dark">{{ action }}</text></div>
+      <div class="mode" onclick="toggleStatus"><text class="light">{{ statusLabel }}</text></div>
+    </div>
+  </div>
+</template>
+
+<script>
+import { check } from '../check'
+import { createStatusFlow } from '../status'
+
+let cancel
+let lines = []
+let page = 0
+let running = false
+let statusFlow = null
+let statusConn = null
+
+const HOME = {
+  heading: '互联检测',
+  first: '请保持 vivo 健康已连接',
+  second: '目标为手机「车表联调」',
+  third: '仅发一条 PING 测试消息',
+  fourth: '保持亮屏，约 8 至 24 秒'
+}
+
+export default {
+  data: {
+    heading: HOME.heading,
+    first: HOME.first,
+    second: HOME.second,
+    third: HOME.third,
+    fourth: HOME.fourth,
+    pageLabel: '说明',
+    action: '开始',
+    mode: 'check',
+    statusLabel: '车辆状态'
+  },
+  showPage() {
+    const count = Math.ceil(lines.length / 4)
+    const offset = page * 4
+    this.heading = (running ? '检测中  ' : '已结束  ') + (page + 1) + ' / ' + count
+    this.first = lines[offset] || ''
+    this.second = lines[offset + 1] || ''
+    this.third = lines[offset + 2] || ''
+    this.fourth = lines[offset + 3] || ''
+    this.pageLabel = page + 1 === count ? '首页' : '下页'
+    this.action = running ? '检测中' : '重测'
+  },
+  next() {
+    if (this.mode === 'status') { this.leaveStatus(); return }
+    if (!lines.length) {
+      this.first = 'E 开头为系统返回码'
+      this.second = '超时表示未收到回调'
+      this.third = '以第 3 页回执为准'
+      this.fourth = '检测结束后点下页看结果'
+      return
+    }
+    page = (page + 1) % Math.ceil(lines.length / 4)
+    this.showPage()
+  },
+  start() {
+    if (this.mode === 'status') { this.statusRefresh(); return }
+    if (running) return
+    running = true
+    page = 0
+    cancel = check(() => require('@blueos.bluexlink.connectionManager'), (rows, done) => {
+      running = !done
+      lines = rows
+      this.showPage()
+    })
+  },
+  // B03：默认首页上的可见入口 → 车辆状态页（同一页面的状态视图）。再点一次/「下页」返回诊断。
+  toggleStatus() {
+    if (this.mode === 'status') { this.leaveStatus(); return }
+    if (cancel) { cancel(); cancel = null }
+    running = false
+    this.mode = 'status'
+    this.statusLabel = '返回诊断'
+    this.showStatus({ phase: 'idle', lines: ['点「刷新」读取', '需手机已登录并选车', '只读，不会控制车辆', '最长等待 15 秒'] })
+  },
+  leaveStatus() {
+    if (statusConn && typeof statusConn.close === 'function') { try { statusConn.close({}) } catch (e) { /* only our instance */ } }
+    if (statusFlow) statusFlow.reset()
+    statusFlow = null
+    statusConn = null
+    this.mode = 'check'
+    this.statusLabel = '车辆状态'
+    this.pageLabel = '说明'
+    this.action = '开始'
+    this.heading = HOME.heading
+    this.first = HOME.first
+    this.second = HOME.second
+    this.third = HOME.third
+    this.fourth = HOME.fourth
+  },
+  showStatus(view) {
+    if (!view) return
+    this.heading = view.phase === 'waiting' ? '读取中…' : view.phase === 'ok' ? '车辆状态' : view.phase === 'error' ? '读取失败' : view.phase === 'timeout' ? '超时' : view.phase === 'stale' ? '已过期' : '车辆状态'
+    this.first = view.lines[0] || ''
+    this.second = view.lines[1] || ''
+    this.third = view.lines[2] || ''
+    this.fourth = view.lines[3] || ''
+    this.action = view.phase === 'waiting' ? '读取中' : '刷新'
+    this.pageLabel = '返回'
+  },
+  statusConnect() {
+    if (statusConn) return true
+    try {
+      const manager = require('@blueos.bluexlink.connectionManager')
+      // C05：回调捕获「所属连接」——旧连接的迟到 onClose/onError 不得影响新连接/新请求。
+      const conn = manager.instance({
+        package: 'dev.lynkco.probe',
+        fingerprint: '874c2dbb74505da9fa0547725dc6e948ec4a08d7d01b574676f9cda839bba368'
+      })
+      conn.onMessage = packet => {
+        if (statusConn !== conn) return
+        if (statusFlow && statusFlow.onMessage(packet)) this.showStatus(statusFlow.view())
+      }
+      conn.onClose = () => {
+        if (statusConn !== conn) return
+        statusConn = null
+        if (statusFlow) { statusFlow.invalidate('connection'); this.showStatus(statusFlow.view()) }
+      }
+      conn.onError = err => {
+        if (statusConn !== conn) return
+        statusConn = null
+        if (statusFlow) { statusFlow.connectionError(err); this.showStatus(statusFlow.view()) }
+      }
+      statusConn = conn
+      return true
+    } catch (e) { return false }
+  },
+  statusRefresh() {
+    if (statusFlow && statusFlow.isActive()) return
+    if (!this.statusConnect()) {
+      this.showStatus({ phase: 'error', lines: ['连接不可用', '请确认 vivo 健康已连接', '稍后重试', ''] })
+      return
+    }
+    if (!statusFlow) {
+      statusFlow = createStatusFlow({
+        send: (req, onFail) => { statusConn.send({ data: req, success: () => {}, fail: () => onFail() }) },
+        onChange: view => this.showStatus(view)
+      })
+    }
+    statusFlow.start()
+    this.showStatus(statusFlow.view())
+  },
+  onDestroy() {
+    if (cancel) cancel()
+    cancel = null
+    if (statusConn && typeof statusConn.close === 'function') { try { statusConn.close({}) } catch (e) { } }
+    if (statusFlow) statusFlow.reset()
+    statusFlow = null
+    statusConn = null
+    lines = []
+    running = false
+    page = 0
+  }
+}
+</script>
+
+<style>
+.page {
+  width: 466px;
+  height: 466px;
+  flex-direction: column;
+  align-items: center;
+  background-color: #0B1317;
+}
+text {
+  color: #F5FBFF;
+  text-align: center;
+  font-size: 26px;
+}
+.brand {
+  margin-top: 43px;
+  font-size: 22px;
+  color: #8BBEFF;
+}
+.heading {
+  margin-top: 6px;
+  font-size: 32px;
+  height: 52px;
+  color: #7CF3C8;
+}
+.row {
+  width: 392px;
+  height: 47px;
+}
+.buttons {
+  margin-top: 14px;
+  flex-direction: row;
+  justify-content: center;
+}
+.next, .start, .mode {
+  width: 110px;
+  height: 68px;
+  border-radius: 34px;
+  align-items: center;
+  justify-content: center;
+}
+.next {
+  background-color: #253C48;
+  margin-right: 8px;
+}
+.mode {
+  background-color: #253C48;
+  margin-left: 8px;
+}
+.start {
+  background-color: #7CF3C8;
+}
+.light {
+  color: #F5FBFF;
+}
+.dark {
+  color: #09211D;
+}
+</style>

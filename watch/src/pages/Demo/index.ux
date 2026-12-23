@@ -1,35 +1,96 @@
 <template>
   <div class="dial">
-    <text class="model">08 EM-P · 模拟</text>
-    <text class="charge">{{battery}}</text>
-    <text class="range">{{details}}</text>
-    <text class="status">{{message}}</text>
-    <input type="button" class="action" value="{{action}}" onclick="changeClimate" />
+    <text class="model">08 EM-P · {{sourceLabel}}</text>
+    <text class="charge">{{batteryText}}</text>
+    <text class="range">{{rangeText}}</text>
+    <text class="lock">{{lockText}}</text>
+    <text class="updated">{{updatedText}}</text>
+    <text class="climate">{{climateText}}</text>
+    <text class="status">{{statusText}}</text>
+    <div class="actions">
+      <input
+        if="{{showControl}}"
+        type="button"
+        class="action"
+        value="{{actionText}}"
+        disabled="{{controlDisabled}}"
+        onclick="changeClimate"
+      />
+      <input
+        type="button"
+        class="refresh"
+        value="刷新"
+        disabled="{{refreshDisabled}}"
+        onclick="onRefresh"
+      />
+    </div>
   </div>
 </template>
 
 <script>
-import { demoVehicle, confirmedClimate } from './vehicle.js'
+import { createDemoAdapter } from './demoAdapter.js'
+import { createVehicleSession } from './vehicleSession.js'
+import { presentVehicle } from './presentVehicle.js'
 
-const vehicle = demoVehicle()
+const DEMO_SCENARIO = 'normal'
+
+let activeSession = null
+let unsubscribe = null
 
 export default {
-  data: { battery: '--', details: '', message: '读取中', action: '等待中', climate: false },
-  onInit() {
-    this.renderState(vehicle.read())
+  data: {
+    sourceLabel: '模拟',
+    batteryText: '电量未知',
+    rangeText: '纯电续航未知',
+    lockText: '锁车状态未知',
+    updatedText: '更新时间未知',
+    climateText: '空调状态未知',
+    statusText: '正在读取车况',
+    showControl: false,
+    actionText: '',
+    controlDisabled: true,
+    refreshDisabled: true
   },
-  renderState(state) {
-    this.battery = state.battery + '%'
-    this.details = '纯电 ' + state.rangeKm + ' km  ·  ' + (state.locked ? '已锁车' : '未锁车')
-    this.climate = state.climate
-    this.message = state.climate ? '空调已开启' : '空调已关闭'
-    this.action = state.climate ? '关闭空调' : '开启空调'
+  onInit() {
+    const adapter = createDemoAdapter({ scenario: DEMO_SCENARIO })
+    activeSession = createVehicleSession({ adapter })
+    unsubscribe = activeSession.subscribe(snapshot => this.applySnapshot(snapshot))
+    activeSession.refresh()
+  },
+  onShow() {
+    if (activeSession) activeSession.recheck()
+  },
+  onDestroy() {
+    if (unsubscribe) unsubscribe()
+    if (activeSession) activeSession.dispose()
+    unsubscribe = null
+    activeSession = null
+  },
+  applySnapshot(snapshot) {
+    const view = presentVehicle(snapshot)
+    this.sourceLabel = view.sourceLabel
+    this.batteryText = view.batteryText
+    this.rangeText = view.rangeText
+    this.lockText = view.lockText
+    this.updatedText = view.updatedText
+    this.climateText = view.climateText
+    this.statusText = view.statusText
+    this.showControl = view.showControl
+    this.actionText = view.actionText
+    this.controlDisabled = view.controlDisabled
+    this.refreshDisabled = view.refreshDisabled
+  },
+  onRefresh() {
+    if (activeSession) activeSession.refresh()
   },
   changeClimate() {
-    const desired = !this.climate
-    const reply = vehicle.setClimate(desired)
-    if (confirmedClimate(reply, desired)) this.renderState(reply.state)
-    else this.message = '状态待确认'
+    if (!activeSession) return
+    const snapshot = activeSession.snapshot()
+    const view = presentVehicle(snapshot)
+    if (!view.showControl ||
+        typeof view.actionTarget !== 'boolean' ||
+        !snapshot.canControl) return
+    activeSession.setClimate(view.actionTarget)
   }
 }
 </script>
@@ -38,22 +99,89 @@ export default {
 .dial {
   width: 466px;
   height: 466px;
+  padding-top: 56px;
+  padding-bottom: 56px;
   background-color: #090f17;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
-.model { font-size: 24px; color: #6ee7cc; }
-.charge { font-size: 90px; color: #ffffff; }
-.range { font-size: 26px; color: #c1cede; }
-.status { font-size: 24px; color: #ffffff; margin-top: 18px; }
+.model {
+  width: 292px;
+  font-size: 21px;
+  line-height: 26px;
+  color: #6ee7cc;
+  text-align: center;
+}
+.charge {
+  width: 292px;
+  height: 86px;
+  font-size: 76px;
+  line-height: 86px;
+  color: #ffffff;
+  text-align: center;
+}
+.range {
+  width: 292px;
+  font-size: 24px;
+  line-height: 30px;
+  color: #c1cede;
+  text-align: center;
+}
+.lock {
+  width: 292px;
+  font-size: 22px;
+  line-height: 28px;
+  color: #c1cede;
+  text-align: center;
+}
+.updated {
+  width: 292px;
+  margin-top: 3px;
+  font-size: 18px;
+  line-height: 24px;
+  color: #8fa1b5;
+  text-align: center;
+}
+.climate {
+  width: 292px;
+  margin-top: 3px;
+  font-size: 22px;
+  line-height: 28px;
+  color: #ffffff;
+  text-align: center;
+}
+.status {
+  width: 292px;
+  height: 26px;
+  font-size: 19px;
+  line-height: 26px;
+  color: #6ee7cc;
+  text-align: center;
+}
+.actions {
+  width: 292px;
+  height: 58px;
+  margin-top: 7px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+.action,
+.refresh {
+  height: 54px;
+  border-radius: 27px;
+  font-size: 23px;
+}
 .action {
-  width: 242px;
-  height: 72px;
-  border-radius: 36px;
-  margin-top: 18px;
+  width: 148px;
+  margin-right: 8px;
   background-color: #6ee7cc;
   color: #091619;
-  font-size: 28px;
+}
+.refresh {
+  width: 122px;
+  background-color: #243346;
+  color: #ffffff;
 }
 </style>

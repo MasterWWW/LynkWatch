@@ -1,0 +1,84 @@
+<!--
+ * @Author: 初阳. 2607831219@qq.com
+ * @Date: 2024-04-02 14:57:49
+ * @LastEditors: 初阳. 2607831219@qq.com
+ * @LastEditTime: 2024-04-02 15:53:08
+ * @FilePath: \XPQc:\Users\Administrator\Desktop\正式包体\htdoc\Lynkco_CheLianWang2\index.html
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+-->
+<!doctype html>
+<html>
+<head>
+    <meta name='viewport' content='width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover' />
+    <meta charset='utf-8'>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <style></style>
+    <title>Lynkco_CheLianWang2</title>
+    <script src="files/assets/143920415/1/Car.js"></script>
+    <script src="files/assets/143920352/1/HelpFunctions.js"></script>
+    <script src="files/assets/143920376/1/VehicleController.js"></script>
+    <script src="files/assets/143920746/1/CarInitialState.js"></script>
+    <script src="playcanvas-stable.min.js"></script>
+    <script src="files/assets/143920934/1/patch-resolution.js"></script>
+    <script src="files/assets/143920337/1/AssetPreloadManager.js"></script>
+    <script src="files/assets/143920386/1/AssetReferenceExtension.js"></script>
+    <script src="files/assets/143920368/1/EntityExtension.js"></script>
+    <script src="files/assets/143920360/1/patch-ElementSprite.js"></script>
+    <script src="files/assets/143920342/1/patch-texture-loader2.js"></script>
+    <script src="files/assets/143920327/1/patch-RawCubemapDDS.js"></script>
+    <script src="files/assets/143920475/1/patch-EnvAtlas.js"></script>
+    <script src="files/assets/143920750/1/UtilRemoteAssets.js"></script>
+    <script src="__settings__.js"></script>
+</head>
+<body>
+    <script src="__modules__.js"></script>
+    <script src="__start__.js"></script>
+    <script src="__loading__.js"></script>
+    <script>
+        let sceneFolder = AssetPreloadManager.getQueryParameter('scene');
+        if (sceneFolder) {
+            let sceneUrl = `../${sceneFolder}`;
+            car.setRemoteScenePackage(sceneUrl);
+        }
+
+        // car.CAR_MODEL_INDEX = 0;
+        // car_external_id=purple
+        // ?scene=0026004E-E300-B4F6-90C8-A0034AEE998D_scene&car_external_id=purple
+        // 保存记录，存在且未使用的资源。 ---清理资源时调用
+        // assetObserver.saveAssetsAsCsv(assetObserver.statistic_exist_not_used())
+        // 开启test
+        // setTimeout(()=>{
+        //     pc.app.scene.root.findByName('Test').enabled=true;
+        //     pc.app.scene.root.children[8].script.lynkcoEightGongNengController.TestFF.enabled = true;
+        //     pc.app.scene.root.children[8].script.lynkcoEightGongNengController.TestFF.script.testExteriorId.enabled = true;
+        // },4000)
+        
+        // 开启效果  需要版本引擎v1.65.3  &rt=true
+        // pc.app.scene.root.findByName("Camera").script.dummyEffect.enabled
+
+        // 切换至车辆
+        // const urlParams = new URLSearchParams(window.location.search);
+        // switch (urlParams.get('car_external_id')) {
+        //     // 紫色车漆
+        //     case 'purple':
+        //     case '112':
+        //         car.CAR_MODEL_INDEX = 2;
+        //         break;
+        //     // 无任何匹配时
+        //     default:
+        //         car.CAR_MODEL_INDEX = 0;
+        //         break;
+        // }
+        
+    </script>
+    <script src="./jsBridge.js"></script>
+    <!-- <script src="./observer-asset.js"></script> -->
+    <!-- <script src="./vconsole.min.js"></script>
+    <script>
+        // 初始化
+        var vConsole = new VConsole();
+        console.log('Hello world');
+    </script> -->
+</body>
+</html>

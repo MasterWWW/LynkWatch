@@ -1,0 +1,35 @@
+{
+  "package": "dev.lynkco.xlinkcheck",
+  "name": "互联检测",
+  "icon": "/icon.png",
+  "versionName": "0.4.2",
+  "versionCode": 6,
+  "deviceTypeList": [
+    "watch"
+  ],
+  "appCategory": [
+    "utilities"
+  ],
+  "features": [
+    {
+      "name": "blueos.bluexlink.connectionManager"
+    },
+    {
+      "name": "blueos.app.appmanager.router"
+    }
+  ],
+  "config": {
+    "designWidth": 466
+  },
+  "router": {
+    "entry": "Home",
+    "pages": {
+      "Home": {
+        "component": "index"
+      }
+    }
+  },
+  "display": {
+    "backgroundColor": "#0B1317"
+  }
+}

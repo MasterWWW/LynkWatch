@@ -1,0 +1,3 @@
+{"v":1,"type":"STATUS_GET","id":"demo-001"}
+{"v":1,"type":"STATUS_RESULT","id":"demo-001","ctx":"sample-a","source":"cloud","sampledAt":null,"queriedAt":1800000000000,"batteryPct":0,"rangeKm":210,"rangeKind":"electric"}
+{"v":1,"type":"ERROR","id":"demo-001","stage":"account","code":"LOGIN_REQUIRED"}

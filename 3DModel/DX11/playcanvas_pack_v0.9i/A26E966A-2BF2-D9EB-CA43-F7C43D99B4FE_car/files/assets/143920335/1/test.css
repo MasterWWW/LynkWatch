@@ -1,0 +1,41 @@
+.page{
+    font-size: 1.5vw;
+}
+
+.page {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: fit-content;
+    height: auto;
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: visible;
+}
+
+.page.right {
+    right: 0.5em;
+    left: auto;
+}
+
+.page.hide {
+    display: none;
+}
+
+.btn {
+    pointer-events: initial;
+    display: block;
+    font-size: min(2vw,2vh);
+    cursor: pointer;
+    user-select: none;
+    text-align: center;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.5);
+/*     width: max(50px, min(12vw,12vh));
+    height: max(16px, min(2vw,2vh)); */
+    width: auto;
+    height: auto;
+    padding: 0.5em;
+    margin: 0.5em;
+}

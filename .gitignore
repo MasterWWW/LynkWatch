@@ -2,6 +2,8 @@
 node_modules/
 dist/
 build/
+.ide/
+.preview.json
 .env*
 *.jks
 *.p12
@@ -11,3 +13,10 @@ build/
 *.rpk
 sign/
 local.properties
+
+# 敏感信息：领克 APP 级签名密钥（本机保留，不提交）
+lynkco-signin-app/defaults.js
+# 构建产物：二进制安装包不提交
+release/
+*.apk
+

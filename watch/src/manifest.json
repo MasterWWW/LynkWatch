@@ -1,0 +1,25 @@
+{
+  "package": "com.example.lynkwatch",
+  "name": "腕上车况",
+  "icon": "/assets/images/icon.svg",
+  "versionName": "0.1.0",
+  "versionCode": 1,
+  "features": [],
+  "config": {
+    "designWidth": 466
+  },
+  "router": {
+    "entry": "pages/Demo",
+    "pages": {
+      "pages/Demo": {
+        "component": "index"
+      }
+    }
+  },
+  "deviceTypeList": [
+    "watch"
+  ],
+  "display": {
+    "backgroundColor": "#090f17"
+  }
+}

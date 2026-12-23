@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">领克链路只读探针</string>
+    <string name="probe_service_label">领克链路只读探针</string>
+    <string name="accessibility_description">仅读取车主选定的一个 App 的可见文字，只保存是否出现车况字段，不保存原文，不点击页面，不提供手势能力。</string>
+</resources>

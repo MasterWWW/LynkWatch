@@ -1,0 +1,498 @@
+[
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_01",
+        "Configs": {
+            "gr01": "Leather01_INT",
+            "gr02": "Leather_BK_01_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_02",
+        "Configs": {
+            "gr01": "Plastic01_BK_INT",
+            "gr02": "Meatl_WE_01_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_03",
+        "Configs": {
+            "gr01": "Leather01_INT",
+            "gr02": "Fabric_PE_01_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_63",
+        "Configs": {
+            "gr01": "Piano01_BK_INT",
+            "gr02": "Fabric_PE_01_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_04",
+        "Configs": {
+            "gr01": "Leather01_BK_INT1",
+            "gr02": "Fabric_PE_01_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_05",
+        "Configs": {
+            "gr01": "Chrome01_BN_INT",
+            "gr02": "Chrome01_GD_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_06",
+        "Configs": {
+            "gr01": "Chrome05_INT",
+            "gr02": "Chrome_BK_02_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_07",
+        "Configs": {
+            "gr01": "Leather01_INT",
+            "gr02": "Fabric_PE_01_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_08",
+        "Configs": {
+            "gr01": "Chrome01_WE_INT3",
+            "gr02": "Meatl_WE_02_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_09",
+        "Configs": {
+            "gr01": "Leather01_INT1",
+            "gr02": "Fabric_PE_02_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_11",
+        "Configs": {
+            "gr01": "FX_1",
+            "gr02": "FX_01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_40",
+        "Configs": {
+            "gr01": "FX_3",
+            "gr02": "FX_03_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_56",
+        "Configs": {
+            "gr01": "Leather01_INT",
+            "gr02": "Interior03"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_10",
+        "Configs": {
+            "gr01": "Plastic05_BK_INT",
+            "gr02": "Plastic_01_BK_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FRDoor",
+        "MeshName": "FRDoor_01",
+        "Configs": {
+            "gr01": "Plastic03_BK_INT1",
+            "gr02": "Interior01"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FRDoor",
+        "MeshName": "FRDoor_02",
+        "Configs": {
+            "gr01": "Plastic03_BK_INT",
+            "gr02": "Plastic_01_BK_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FRDoor",
+        "MeshName": "FRDoor_03",
+        "Configs": {
+            "gr01": "Chrome01_WE_INT1",
+            "gr02": "Interior02"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FRDoor",
+        "MeshName": "FRDoor_29",
+        "Configs": {
+            "gr01": "Leather01_INT",
+            "gr02": "Fabric_PE_01_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FLDoor",
+        "MeshName": "FLDoor_01",
+        "Configs": {
+            "gr01": "Plastic03_BK_INT1",
+            "gr02": "Interior01"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FLDoor",
+        "MeshName": "FLDoor_02",
+        "Configs": {
+            "gr01": "Plastic03_BK_INT",
+            "gr02": "Plastic_01_BK_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FLDoor",
+        "MeshName": "FLDoor_03",
+        "Configs": {
+            "gr01": "Chrome01_WE_INT1",
+            "gr02": "Interior02"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FLDoor",
+        "MeshName": "FLDoor_35",
+        "Configs": {
+            "gr01": "Leather01_INT",
+            "gr02": "Fabric_PE_01_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BRDoor",
+        "MeshName": "BRDoor_01",
+        "Configs": {
+            "gr01": "Plastic03_BK_INT",
+            "gr02": "Plastic_01_BK_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BRDoor",
+        "MeshName": "BRDoor_02",
+        "Configs": {
+            "gr01": "Chrome01_WE_INT1",
+            "gr02": "Interior02"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BRDoor",
+        "MeshName": "BRDoor_010",
+        "Configs": {
+            "gr01": "Leather01_INT",
+            "gr02": "Fabric_PE_01_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BLDoor",
+        "MeshName": "BLDoor_01",
+        "Configs": {
+            "gr01": "Plastic03_BK_INT",
+            "gr02": "Plastic_01_BK_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BLDoor",
+        "MeshName": "BLDoor_02",
+        "Configs": {
+            "gr01": "Chrome01_WE_INT1",
+            "gr02": "Interior02"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BLDoor",
+        "MeshName": "BLDoor_03",
+        "Configs": {
+            "gr01": "Leather01_INT",
+            "gr02": "Fabric_PE_01_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FTires",
+        "MeshName": "FLlun_5",
+        "Configs": {
+            "gr01": "Rim04",
+            "gr02": "Rim07"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FTires",
+        "MeshName": "FRlun_8",
+        "Configs": {
+            "gr01": "Rim04",
+            "gr02": "Rim07"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BTires",
+        "MeshName": "BLlun_8",
+        "Configs": {
+            "gr01": "Rim04",
+            "gr02": "Rim07"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BTires",
+        "MeshName": "BRLun_8",
+        "Configs": {
+            "gr01": "Rim04",
+            "gr02": "Rim07"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_EXT",
+        "MeshName": "EXT_61",
+        "Configs": {
+            "gr01": "Piano01_BK_EXT",
+            "gr02": "Piano01_GD_EXT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_Trunk",
+        "MeshName": "Trunk_EXT_10",
+        "Configs": {
+            "gr01": "Chrome04_EXT",
+            "gr02": "Chrome10_GD_EXT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_Trunk",
+        "MeshName": "Trunk_EXT_20",
+        "Configs": {
+            "gr01": "Chrome04_EXT",
+            "gr02": "Chrome10_GD_EXT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FTires",
+        "MeshName": "FRlun_6",
+        "Configs": {
+            "gr01": "Rim05",
+            "gr02": "Rim07"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FTires",
+        "MeshName": "FLlun_8",
+        "Configs": {
+            "gr01": "Rim05",
+            "gr02": "Rim07"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BTires",
+        "MeshName": "BLlun_6",
+        "Configs": {
+            "gr01": "Rim05",
+            "gr02": "Rim07"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BTires",
+        "MeshName": "BRLun_6",
+        "Configs": {
+            "gr01": "Rim05",
+            "gr02": "Rim07"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FLDoor",
+        "MeshName": "FLDoor_07",
+        "Configs": {
+            "gr01": "Piano01_GY_INT",
+            "gr02": "Piano01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BLDoor",
+        "MeshName": "BLDoor_04",
+        "Configs": {
+            "gr01": "Piano01_GY_INT",
+            "gr02": "Piano01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BRDoor",
+        "MeshName": "BRDoor_04",
+        "Configs": {
+            "gr01": "Piano01_GY_INT",
+            "gr02": "Piano01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FRDoor",
+        "MeshName": "FRDoor_05",
+        "Configs": {
+            "gr01": "Piano01_GY_INT",
+            "gr02": "Piano01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FLDoor",
+        "MeshName": "FLDoor_06",
+        "Configs": {
+            "gr01": "Chrome01_GY_INT",
+            "gr02": "Chrome01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BLDoor",
+        "MeshName": "BLDoor_05",
+        "Configs": {
+            "gr01": "Chrome01_GY_INT",
+            "gr02": "Chrome01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BRDoor",
+        "MeshName": "BRDoor_011",
+        "Configs": {
+            "gr01": "Chrome01_GY_INT",
+            "gr02": "Chrome01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FRDoor",
+        "MeshName": "FRDoor_06",
+        "Configs": {
+            "gr01": "Chrome01_GY_INT",
+            "gr02": "Chrome01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BRDoor",
+        "MeshName": "BRDoor_06",
+        "Configs": {
+            "gr01": "Chrome01_WE_INT",
+            "gr02": "Chrome01_GD_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BLDoor",
+        "MeshName": "BLDoor_06",
+        "Configs": {
+            "gr01": "Chrome01_WE_INT",
+            "gr02": "Chrome01_GD_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FLDoor",
+        "MeshName": "FLDoor_11",
+        "Configs": {
+            "gr01": "Chrome01_WE_INT",
+            "gr02": "Chrome01_GD_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FRDoor",
+        "MeshName": "FRDoor_09",
+        "Configs": {
+            "gr01": "Chrome01_WE_INT",
+            "gr02": "Chrome01_GD_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_51",
+        "Configs": {
+            "gr01": "Chrome05_INT",
+            "gr02": "Chrome01_GD_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_62",
+        "Configs": {
+            "gr01": "Chrome01_WE_INT",
+            "gr02": "Chrome01_GD_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_64",
+        "Configs": {
+            "gr01": "Leather01_INT3",
+            "gr02": "Fabric_PE_01_INT" 
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_65",
+        "Configs": {
+            "gr01": "Leather01_INT3",
+            "gr02": "Leather_BK_01_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FLDoor",
+        "MeshName": "FLDoor_09",
+        "Configs": {
+            "gr01": "Chrome02_GY_INT",
+            "gr02": "Chrome01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BLDoor",
+        "MeshName": "BLDoor_08",
+        "Configs": {
+            "gr01": "Chrome02_GY_INT",
+            "gr02": "Chrome01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_BRDoor",
+        "MeshName": "BRDoor_012",
+        "Configs": {
+            "gr01": "Chrome02_GY_INT",
+            "gr02": "Chrome01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FRDoor",
+        "MeshName": "FRDoor_07",
+        "Configs": {
+            "gr01": "Chrome02_GY_INT",
+            "gr02": "Chrome01_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FLDoor",
+        "MeshName": "FLDoor_33",
+        "Configs": {
+            "gr01": "Plastic03_GY_INT",
+            "gr02": "Plastic03_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_FRDoor",
+        "MeshName": "FRDoor_27",
+        "Configs": {
+            "gr01": "Plastic03_GY_INT",
+            "gr02": "Plastic03_PE_INT"
+        }
+    },
+    {
+        "ModelName": "Lynkco08_INT",
+        "MeshName": "INT_55",
+        "Configs": {
+            "gr01": "Leather01_INT3",
+            "gr02": "Fabric_PE_01_INT"
+        }
+    }
+]

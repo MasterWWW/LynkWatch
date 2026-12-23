@@ -1,0 +1,32 @@
+{
+    "tags": [
+        [
+            "lynk_08",
+            "scene_vehicle",
+            "scene",
+            "lynk_08_gr01"
+        ],
+        [
+            "scene"
+        ],
+        [
+            "lynk_08",
+            "scene_vehicle",
+            "scene",
+            "lynk_08_gr02"
+        ]
+    ],
+    "indeies": [
+        0,
+        1,
+        2
+    ],
+    "precomlieShader": [
+        "lynk_08",
+        "scene",
+        "lynk_08"
+    ],
+    "banxing": [],
+    "moxingwaiguan": [],
+    "vehicle_table": {}
+}
